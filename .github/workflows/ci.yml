@@ -179,10 +179,8 @@ jobs:
 
       - name: Generate and verify checksums
         run: |
-          sha256sum target/chatapp-server.jar > target/chatapp-server.jar.sha256
-          sha256sum --check target/chatapp-server.jar.sha256
-          sha256sum target/chatapp-sbom.json > target/chatapp-sbom.json.sha256
-          sha256sum --check target/chatapp-sbom.json.sha256
+          (cd target && sha256sum chatapp-server.jar > chatapp-server.jar.sha256 && sha256sum --check chatapp-server.jar.sha256)
+          (cd target && sha256sum chatapp-sbom.json > chatapp-sbom.json.sha256 && sha256sum --check chatapp-sbom.json.sha256)
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
