@@ -9,6 +9,7 @@ RUN test "$(id -u)" -eq 10000 && test "$(id -un)" = "builder" \
     && mvn --batch-mode --no-transfer-progress --strict-checksums -DskipTests package
 
 FROM eclipse-temurin:21.0.12_8-jre-noble
+RUN apt-get update && apt-get upgrade -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ARG APP_VERSION=unknown
 ARG VCS_REF=unknown
