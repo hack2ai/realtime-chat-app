@@ -319,8 +319,7 @@ jobs:
           if not sbom.get("components"):
               raise SystemExit("container SBOM contains no components")
           PY
-          sha256sum target/chatapp-container-sbom.json > target/chatapp-container-sbom.json.sha256
-          sha256sum --check target/chatapp-container-sbom.json.sha256
+          (cd target && sha256sum chatapp-container-sbom.json > chatapp-container-sbom.json.sha256 && sha256sum --check chatapp-container-sbom.json.sha256)
 
       - name: Upload container SBOM
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
